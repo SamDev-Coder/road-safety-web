@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FRSC Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:Segoe UI, Arial;background:#e0f7fa;padding:30px}
+h1{text-align:center;color:#006064}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ccc;padding:10px;text-align:center;font-size:14px}
+th{background:#00bcd4;color:#fff}
+.pending{color:orange;font-weight:bold}
+.approved{color:green;font-weight:bold}
+.rejected{color:red;font-weight:bold}
+button{padding:6px 10px;margin:2px;border:none;cursor:pointer;border-radius:4px}
+.approve{background:green;color:#fff}
+.reject{background:red;color:#fff}
+.delete{background:#000;color:#fff}
+</style>
+</head>
+<body>
+
+<h1>Federal Road Safety Corps – Admin Dashboard</h1>
+
+<table>
+<thead>
+<tr>
+  <th>Full Name</th>
+  <th>Replacement No</th>
+  <th>NIN</th>
+  <th>State</th>
+  <th>LGA</th>
+  <th>Next of Kin</th>
+  <th>Email</th>
+  <th>Address</th>
+  <th>Qualification</th>
+  <th>Marital Status</th>
+  <th>Status</th>
+  <th>Actions</th>
+</tr>
+</thead>
+<tbody id="adminData"></tbody>
+</table>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getFirestore, collection, getDocs, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCLkZRhLpaoKmwl_6vIUjMAqV0y9xcSnPM",
+  authDomain: "road-safety-app-20c72.firebaseapp.com",
+  projectId: "road-safety-app-20c72",
+  storageBucket: "road-safety-app-20c72.firebasestorage.app",
+  messagingSenderId: "250321381956",
+  appId: "1:250321381956:web:05cb011717f6a4cb352a11"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const tbody = document.getElementById("adminData");
+
+async function loadAdminTable(){
+  tbody.innerHTML = "";
+  const snapshot = await getDocs(collection(db,"roadSafetyApplicants"));
+
+  if(snapshot.empty){
+    tbody.innerHTML = "<tr><td colspan='12'>No applications yet</td></tr>";
+    return;
+  }
+
+  snapshot.forEach(docSnap => {
+    const d = docSnap.data();
+    const id = docSnap.id;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${d.fullname}</td>
+      <td>${d.replacementNo}</td>
+      <td>${d.nin}</td>
+      <td>${d.state}</td>
+      <td>${d.lga}</td>
+      <td>${d.nextOfKin}</td>
+      <td>${d.email}</td>
+      <td>${d.address}</td>
+      <td>${d.qualification}</td>
+      <td>${d.maritalStatus}</td>
+      <td class="${d.status.toLowerCase()}">${d.status}</td>
+      <td>
+        <button data-action="approve" data-id="${id}" class="approve">Approve</button>
+        <button data-action="reject" data-id="${id}" class="reject">Reject</button>
+        <button data-action="delete" data-id="${id}" class="delete">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ===== EVENT DELEGATION FOR BUTTONS =====
+tbody.addEventListener("click", async (e)=>{
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  const id = btn.dataset.id;
+  const action = btn.dataset.action;
+
+  if(action === "approve"){
+    await updateDoc(doc(db,"roadSafetyApplicants",id), { status: "Approved" });
+  } else if(action === "reject"){
+    await updateDoc(doc(db,"roadSafetyApplicants",id), { status: "Rejected" });
+  } else if(action === "delete"){
+    await deleteDoc(doc(db,"roadSafetyApplicants",id));
+  }
+
+  loadAdminTable();
+});
+
+document.addEventListener("DOMContentLoaded", loadAdminTable);
+</script>
+</body>
+</html>

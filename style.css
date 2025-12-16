@@ -1,0 +1,125 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+body{
+  background:
+    linear-gradient(rgba(0,120,120,0.85), rgba(0,120,120,0.85)),
+    url("images/road safety background.avif");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  padding:40px 15px;
+}
+
+/* HEADER */
+.main-header{
+  text-align:center;
+  padding:100px 20px 40px;
+  background:rgba(0,0,0,0.4);
+}
+
+.main-header h1{
+  color:#00ffff;
+  font-size:46px;
+  font-weight:900;
+  opacity:0;
+  transform:translateY(-40px);
+  animation:slideFadeIn 2s ease forwards;
+}
+
+.logo-top{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.logo-top img{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #00ffff;
+}
+
+@keyframes slideFadeIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.container{
+  max-width:480px;
+  margin:auto;
+  background:#fff;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.form-box h2{
+  text-align:center;
+  color:#008b8b;
+  margin-bottom:18px;
+}
+
+.input-group{
+  margin-bottom:15px;
+}
+
+label{
+  font-weight:600;
+  display:block;
+  margin-bottom:6px;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+input:focus, select:focus{
+  border-color:#00ffff;
+  outline:none;
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  background:linear-gradient(135deg,#00cccc,#00ffff);
+  border:none;
+  border-radius:8px;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#00cccc;
+  color:#000;
+  padding:20px 30px;
+  border-radius:10px;
+  font-weight:bold;
+  display:none;
+  z-index:1000;
+}
+
+.footer-text{
+  text-align:center;
+  margin-top:15px;
+  font-size:12px;
+  color:#555;
+}
+
+.pending{color:orange;font-weight:bold}
+.approved{color:green;font-weight:bold}
+.rejected{color:red;font-weight:bold}
